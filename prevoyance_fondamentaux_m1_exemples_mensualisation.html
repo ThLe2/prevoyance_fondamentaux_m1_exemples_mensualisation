@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Exemples — La loi de mensualisation · TMK Performances</title>
+<style>
+  :root{--prune:#8C1E70;--prune-dark:#5E1349;--prune-light:#F4E6EE;--gris:#3C3C3C;
+    --accent:#C77BAA;--gris-moyen:#8A7A85;--trame:#E8DCE5;--fond:#FAF6F8;--blanc:#fff;
+    --ok:#2F7A4F;--ok-bg:#E9F5EE;--rouge:#B23A48;}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;background:var(--fond);color:var(--gris);line-height:1.55}
+  .wrap{max-width:820px;margin:0 auto;padding:24px 18px 60px}
+  .brand{font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);font-weight:700}
+  h1{font-size:1.6rem;color:var(--prune-dark);margin:.2rem 0 .3rem;font-weight:800}
+  .sub{color:var(--gris-moyen);font-size:.95rem;margin:0}
+  .badge{display:inline-flex;align-items:center;gap:.5em;margin:12px 0 18px;background:var(--blanc);border:1px solid var(--trame);border-radius:20px;padding:5px 13px;font-size:.8rem;color:var(--gris-moyen)}
+  .badge .dot{width:9px;height:9px;border-radius:50%;background:var(--accent)}
+  .badge.live .dot{background:#2F9E6B}
+  .case{background:var(--blanc);border:1px solid var(--trame);border-left:5px solid var(--prune);border-radius:12px;padding:18px 22px;margin-bottom:16px;font-size:.98rem;box-shadow:0 1px 3px rgba(94,19,73,.06)}
+  .case h2{margin:0 0 10px;font-size:1.05rem;color:var(--prune-dark)}
+  .case p{margin:0 0 8px}
+  .case b{color:var(--prune-dark)}
+  details.hyp{background:var(--prune-light);border-radius:8px;padding:10px 14px;margin-bottom:22px;font-size:.85rem}
+  details.hyp summary{cursor:pointer;font-weight:600;color:var(--prune-dark)}
+  details.hyp ul{margin:8px 0 0;padding-left:20px}
+  .q{background:var(--blanc);border:1px solid var(--trame);border-radius:14px;padding:18px 22px;margin-bottom:18px;box-shadow:0 1px 3px rgba(94,19,73,.06)}
+  .q .qnum{font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--accent)}
+  .q .qtxt{font-size:1.02rem;font-weight:600;margin:5px 0 6px;color:var(--gris)}
+  .q .qhint{font-size:.86rem;color:var(--gris-moyen);margin-bottom:14px}
+  button.reveal{background:var(--prune);color:#fff;border:none;border-radius:8px;padding:10px 18px;font-weight:600;font-size:.92rem;cursor:pointer}
+  button.reveal:hover{background:var(--prune-dark)}
+  .corr{display:none;margin-top:16px}
+  .corr.show{display:block}
+  table{width:100%;border-collapse:collapse;margin:6px 0 4px}
+  td{padding:8px 10px;border-bottom:1px solid var(--trame);font-size:.9rem;vertical-align:top}
+  td.lbl{color:var(--gris-moyen)}
+  td.val{text-align:right;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+  tr.total td{border-top:2px solid var(--prune);border-bottom:none;padding-top:10px}
+  tr.total td.lbl{color:var(--prune-dark);font-weight:700}
+  tr.total td.val{color:var(--prune-dark);font-size:1.05rem}
+  .answer{background:var(--ok-bg);border-left:4px solid var(--ok);border-radius:10px;padding:12px 16px;margin-top:12px;font-size:.95rem}
+  .answer b{color:var(--ok)}
+  .answer .mois{color:var(--gris-moyen);font-size:.85rem}
+  .foot{color:var(--gris-moyen);font-size:.78rem;margin-top:24px;line-height:1.5}
+  .foot code{background:#efe6ec;padding:1px 5px;border-radius:4px}
+  .warn{background:#FFF6E5;border-left:4px solid #C98A1B;border-radius:10px;padding:10px 14px;margin-top:10px;font-size:.88rem}
+  td.sub{padding-left:22px;font-size:.85rem}
+  @media print{body{background:#fff}.badge,button.reveal{display:none}.corr{display:block!important}.wrap{padding:0}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="brand">TMK Performances · CQP Prévoyance · Module 1</div>
+  <h1>Exemples — La loi de mensualisation</h1>
+  <p class="sub">Complément employeur pendant un arrêt maladie : durée selon l'ancienneté, montant journalier et manque à gagner.</p>
+  <div id="srcBadge" class="badge"><span class="dot"></span><span id="srcText">Chargement des valeurs…</span></div>
+
+  <div class="case">
+    <h2>La situation</h2>
+    <div id="caseText">…</div>
+  </div>
+
+  <details class="hyp">
+    <summary>Hypothèses et méthode de calcul</summary>
+    <ul id="hypList"></ul>
+  </details>
+
+  <div class="q">
+    <div class="qnum">Question 1</div>
+    <div class="qtxt">À partir de quel jour et pendant combien de temps l'employeur de <b>Monsieur D.</b> verse-t-il le complément de salaire, et à quels taux ?</div>
+    <div class="qhint">Vérifier l'ancienneté, puis appliquer la carence employeur et le barème des durées.</div>
+    <button class="reveal" onclick="reveal(this,'q1')">Afficher la correction</button>
+    <div class="corr" id="corr-q1"></div>
+  </div>
+  <div class="q">
+    <div class="qnum">Question 2</div>
+    <div class="qtxt">Quel est le montant journalier versé par la <b>Sécurité sociale</b>, puis le <b>complément de l'employeur</b> en 1re et en 2e période ?</div>
+    <div class="qhint">IJ = 50 % du SJB ; complément = salaire garanti − IJ brute.</div>
+    <button class="reveal" onclick="reveal(this,'q2')">Afficher la correction</button>
+    <div class="corr" id="corr-q2"></div>
+  </div>
+  <div class="q">
+    <div class="qnum">Question 3</div>
+    <div class="qtxt">Combien <b>Monsieur D.</b> perçoit-il au total sur ses jours d'arrêt, et quel est son manque à gagner par rapport à son salaire habituel ?</div>
+    <div class="qhint">Découper l'arrêt jour par jour : carences, IJ seules, IJ + complément.</div>
+    <button class="reveal" onclick="reveal(this,'q3')">Afficher la correction</button>
+    <div class="corr" id="corr-q3"></div>
+  </div>
+
+  <div class="foot" id="footNote"></div>
+</div>
+
+<script>
+
+const DEFAULTS={smic_mensuel:1867.02,ij_mal_taux:0.50,ij_mal_diviseur:91.25,ij_mal_plafond_salaire:2613.83,
+  ij_mal_montant_max:42.97,ij_mal_carence:3,mens_taux1:0.90,mens_taux2:0.6666,mens_carence_maladie:7,mens_anciennete_min:1};
+const COEF_SALAIRE=1.25;  // salaire brut = 1,25 × SMIC (énoncé)
+const ANCIENNETE=8;       // ans d'ancienneté (énoncé)
+const DUREE_ARRET=60;     // jours d'arrêt maladie (énoncé)
+let D={};
+function bareme(anc){ if(anc<P.mens_anciennete_min) return 0; return 30+10*Math.min(Math.floor((anc-1)/5),6); }
+function calc(){
+  const brut=r2(P.smic_mensuel*COEF_SALAIRE);
+  const retenu=Math.min(brut,P.ij_mal_plafond_salaire);
+  const sjb=3*retenu/P.ij_mal_diviseur;
+  const ij=Math.min(r2(sjb*P.ij_mal_taux),P.ij_mal_montant_max);
+  const bj=brut/30;
+  const per=bareme(ANCIENNETE);
+  const debut=P.mens_carence_maladie+1;            // 1er jour de complément
+  const j1=Math.max(0,Math.min(per,DUREE_ARRET-debut+1));
+  const j2=Math.max(0,Math.min(per,DUREE_ARRET-debut+1-j1));
+  const jSans=Math.max(0,DUREE_ARRET-debut+1-j1-j2);
+  const jIJseule=Math.max(0,Math.min(DUREE_ARRET,P.mens_carence_maladie)-P.ij_mal_carence);
+  const c1=Math.max(0,r2(bj*P.mens_taux1-ij)), c2=Math.max(0,r2(bj*P.mens_taux2-ij));
+  const fin1=debut+j1-1, fin2=fin1+j2;
+  const total=jIJseule*ij+j1*(ij+c1)+j2*(ij+c2)+jSans*ij;
+  const normal=DUREE_ARRET*bj;
+  D={brut,retenu,sjb,ij,bj,per,debut,j1,j2,jSans,jIJseule,c1,c2,fin1,fin2,total,normal};
+}
+function render(){
+  calc();
+  document.getElementById('caseText').innerHTML=
+    `<p>Monsieur D. est <b>technicien de maintenance</b> (salarié non cadre) dans une PME. Il a été embauché en <b>${YEAR-ANCIENNETE}</b> : il a donc <b>${ANCIENNETE} ans d'ancienneté</b>.</p>
+     <p>Son salaire mensuel brut est de <b>${eur(D.brut)}</b> (SMIC × ${num(COEF_SALAIRE)}), identique sur les trois derniers mois.</p>
+     <p>Il est en <b>arrêt maladie</b> (maladie non professionnelle) pendant <b>${DUREE_ARRET} jours</b>. Il a transmis son arrêt dans les 48 heures et il est pris en charge par la Sécurité sociale. Son entreprise applique la loi de mensualisation, sans disposition conventionnelle plus favorable.</p>`;
+  document.getElementById('hypList').innerHTML=
+    `<li>IJ Sécurité sociale = ${pct(P.ij_mal_taux)} du salaire journalier de base (SJB) ; SJB = 3 derniers salaires bruts ÷ ${num(P.ij_mal_diviseur)}, chaque salaire étant plafonné à ${eur(P.ij_mal_plafond_salaire)} ; IJ maximale : ${eur(P.ij_mal_montant_max)}/jour.</li>
+     <li>Carence Sécurité sociale : ${P.ij_mal_carence} jours, IJ versées à partir du ${P.ij_mal_carence+1}e jour.</li>
+     <li>Loi de mensualisation : ancienneté minimale ${P.mens_anciennete_min} an ; carence employeur ${P.mens_carence_maladie} jours en maladie (complément à partir du ${P.mens_carence_maladie+1}e jour).</li>
+     <li>L'employeur garantit ${pct(P.mens_taux1)} du salaire brut pendant une 1re période, puis ${pct(P.mens_taux2)} pendant une 2e période de même durée ; il déduit les IJ <b>brutes</b> de la Sécurité sociale.</li>
+     <li>Durée de chaque période : 30 jours, plus 10 jours par tranche de 5 ans d'ancienneté au-delà de la 1re année, dans la limite de 90 jours.</li>
+     <li>Salaire journalier brut pris pour le maintien de salaire : salaire mensuel ÷ 30 (convention de calcul du calculateur du module).</li>
+     <li>Montants recalculés à partir de la table des paramètres ; l'année d'embauche suit l'année en cours (<b>${YEAR}</b>).</li>`;
+  document.getElementById('footNote').innerHTML=
+    "TMK Performances — Organisme de formation certifié Qualiopi. SMIC, taux, carences et plafonds issus de <code>parametres_prevoyance</code> (Supabase), actualisés à chaque revalorisation. Ce cas se met à jour automatiquement.";
+}
+const CORR={
+  q1:()=>`<table>
+    <tr><td class="lbl">Ancienneté ≥ ${P.mens_anciennete_min} an ?</td><td class="val">Oui (${ANCIENNETE} ans)</td></tr>
+    <tr><td class="lbl">Tranche d'ancienneté → durée de chaque période</td><td class="val">${D.per} jours</td></tr>
+    <tr><td class="lbl">Carence employeur (maladie)</td><td class="val">${P.mens_carence_maladie} jours</td></tr>
+    <tr><td class="lbl">1re période à ${pct(P.mens_taux1)}</td><td class="val">jours ${D.debut} à ${D.debut+D.per-1}</td></tr>
+    <tr><td class="lbl">2e période à ${pct(P.mens_taux2)}</td><td class="val">jours ${D.debut+D.per} à ${D.debut+2*D.per-1}</td></tr>
+  </table>
+  <div class="answer"><b>Le complément employeur démarre au ${D.debut}e jour</b> d'arrêt : ${D.per} jours à ${pct(P.mens_taux1)}, puis ${D.per} jours à ${pct(P.mens_taux2)}.
+  <span class="mois"> Pour un arrêt de ${DUREE_ARRET} jours, Monsieur D. reste donc en 1re période ${D.j1>=D.per?'tout au long des '+D.per+' jours':'pendant '+D.j1+' jours'}${D.j2?' puis passe en 2e période pendant '+D.j2+' jours (jours '+(D.fin1+1)+' à '+D.fin2+')':''}.</span></div>`,
+  q2:()=>`<table>
+    <tr><td class="lbl">Salaire brut retenu pour l'IJ${D.brut>P.ij_mal_plafond_salaire?' (plafonné)':''}</td><td class="val">${eur(D.retenu)}</td></tr>
+    <tr><td class="lbl">SJB = 3 × ${eur(D.retenu)} ÷ ${num(P.ij_mal_diviseur)}</td><td class="val">${eur(D.sjb)}</td></tr>
+    <tr class="total"><td class="lbl">IJ Sécurité sociale (${pct(P.ij_mal_taux)} du SJB)</td><td class="val">${eur(D.ij)}</td></tr>
+    <tr><td class="lbl">Salaire journalier brut = ${eur(D.brut)} ÷ 30</td><td class="val">${eur(D.bj)}</td></tr>
+    <tr><td class="lbl">Garantie 1re période : ${pct(P.mens_taux1)} × ${eur(D.bj)}</td><td class="val">${eur(D.bj*P.mens_taux1)}</td></tr>
+    <tr class="total"><td class="lbl">Complément employeur 1re période = garantie − IJ brute</td><td class="val">${eur(D.c1)}</td></tr>
+    <tr><td class="lbl">Garantie 2e période : ${pct(P.mens_taux2)} × ${eur(D.bj)}</td><td class="val">${eur(D.bj*P.mens_taux2)}</td></tr>
+    <tr class="total"><td class="lbl">Complément employeur 2e période = garantie − IJ brute</td><td class="val">${eur(D.c2)}</td></tr>
+  </table>
+  <div class="answer"><b>La Sécurité sociale verse ${eur(D.ij)} par jour</b> ; l'employeur ajoute <b>${eur(D.c1)}</b> par jour en 1re période, puis ${eur(D.c2)} en 2e période.
+  <span class="mois"> L'employeur ne paie que la différence : on déduit toujours les IJ brutes, jamais les IJ nettes.</span></div>`,
+  q3:()=>{
+    const rows=[];
+    rows.push(`<tr><td class="lbl">Jours 1 à ${P.ij_mal_carence} : carence Sécurité sociale et employeur</td><td class="val">0,00 €</td></tr>`);
+    if(D.jIJseule) rows.push(`<tr><td class="lbl">Jours ${P.ij_mal_carence+1} à ${P.mens_carence_maladie} : IJ seules (${D.jIJseule} j × ${eur(D.ij)})</td><td class="val">${eur(D.jIJseule*D.ij)}</td></tr>`);
+    if(D.j1) rows.push(`<tr><td class="lbl">Jours ${D.debut} à ${D.fin1} : IJ + complément (${D.j1} j × ${eur(D.ij+D.c1)})</td><td class="val">${eur(D.j1*(D.ij+D.c1))}</td></tr>`);
+    if(D.j2) rows.push(`<tr><td class="lbl">Jours ${D.fin1+1} à ${D.fin2} : IJ + complément (${D.j2} j × ${eur(D.ij+D.c2)})</td><td class="val">${eur(D.j2*(D.ij+D.c2))}</td></tr>`);
+    if(D.jSans) rows.push(`<tr><td class="lbl">Jours ${D.fin2+1} à ${DUREE_ARRET} : IJ seules (${D.jSans} j × ${eur(D.ij)})</td><td class="val">${eur(D.jSans*D.ij)}</td></tr>`);
+    const manque=D.normal-D.total;
+    return `<table>${rows.join('')}
+    <tr class="total"><td class="lbl">Total brut perçu sur ${DUREE_ARRET} jours</td><td class="val">${eur(D.total)}</td></tr>
+    <tr><td class="lbl">Salaire brut habituel sur ${DUREE_ARRET} jours (${DUREE_ARRET} × ${eur(D.bj)})</td><td class="val">${eur(D.normal)}</td></tr>
+    <tr class="total"><td class="lbl">Manque à gagner brut</td><td class="val">${eur(manque)}</td></tr>
+  </table>
+  <div class="answer"><b>Monsieur D. perd environ ${eur0(manque)} bruts</b> sur ses ${DUREE_ARRET} jours d'arrêt, malgré la loi de mensualisation.
+  <span class="mois"> La perte vient des ${P.mens_carence_maladie} premiers jours (carences) et de la baisse de la garantie à ${pct(P.mens_taux2)} : c'est l'espace que vient couvrir un contrat de prévoyance.</span></div>`;}
+};
+const SUPABASE_URL="https://ibkvyjlglwufxvzxnysa.supabase.co";
+const SUPABASE_ANON_KEY="sb_publishable_xUfZHSOHf4TnBRRyzU_qJA_TcXIMSKX";
+let P=Object.assign({},DEFAULTS),DATE_EFFET=null;
+const YEAR=new Date().getFullYear();
+const r2=n=>Math.round(n*100)/100;
+const eur=n=>r2(n).toLocaleString('fr-FR',{minimumFractionDigits:2,maximumFractionDigits:2})+" €";
+const eur0=n=>Math.round(n).toLocaleString('fr-FR')+" €";
+const pct=t=>(t*100).toLocaleString('fr-FR',{maximumFractionDigits:2})+" %";
+const num=n=>n.toLocaleString('fr-FR');
+const fmtDate=d=>{const[y,m,j]=d.split('-');return j+"/"+m+"/"+y;};
+async function load(){
+  const txt=document.getElementById('srcText'),badge=document.getElementById('srcBadge');
+  try{
+    const url=SUPABASE_URL+"/rest/v1/parametres_prevoyance?select=cle,valeur,date_effet&apikey="+encodeURIComponent(SUPABASE_ANON_KEY);
+    const r=await fetch(url); if(!r.ok) throw 0;
+    (await r.json()).forEach(o=>{ if(!(o.cle in DEFAULTS)) return; P[o.cle]=Number(o.valeur);
+      if(o.date_effet&&(!DATE_EFFET||o.date_effet>DATE_EFFET))DATE_EFFET=o.date_effet;});
+    badge.classList.add('live'); txt.textContent="Valeurs à jour depuis Supabase"+(DATE_EFFET?" · effet au "+fmtDate(DATE_EFFET):"");
+  }catch(e){ txt.textContent="Valeurs par défaut — Supabase non connecté"; }
+  render();
+}
+function reveal(btn,id){
+  const el=document.getElementById('corr-'+id);
+  el.innerHTML=CORR[id](); el.classList.add('show'); btn.style.display='none';
+}
+
+load();
+</script>
+</body>
+</html>
